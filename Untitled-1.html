@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heycat Coffee Shop - Maquette du site</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f5f5f5;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #b45309 0%, #92400e 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 20px 20px 0 0;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            opacity: 0.9;
+        }
+
+        /* Cards */
+        .card {
+            background: white;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .card-title {
+            background: #fef3c7;
+            padding: 15px 25px;
+            font-size: 20px;
+            font-weight: bold;
+            color: #b45309;
+            border-bottom: 2px solid #fde68a;
+        }
+
+        .card-content {
+            padding: 25px;
+        }
+
+        /* Grid layouts */
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .feature-box {
+            background: #fef9e6;
+            padding: 15px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .feature-box h3 {
+            color: #b45309;
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+
+        .feature-box ul {
+            list-style: none;
+            text-align: left;
+        }
+
+        .feature-box li {
+            padding: 5px 0;
+            color: #4b5563;
+        }
+
+        .feature-box li::before {
+            content: "✓ ";
+            color: #b45309;
+            font-weight: bold;
+        }
+
+        /* Menu items */
+        .menu-category {
+            background: #f9fafb;
+            border-radius: 12px;
+            padding: 20px;
+        }
+
+        .menu-category h3 {
+            color: #b45309;
+            font-size: 20px;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #fde68a;
+        }
+
+        .menu-items {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 10px;
+        }
+
+        .menu-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px dashed #e5e7eb;
+        }
+
+        .menu-item-name {
+            color: #374151;
+        }
+
+        .menu-item-price {
+            color: #b45309;
+            font-weight: bold;
+        }
+
+        /* Flow diagram */
+        .flow-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .flow-step {
+            background: linear-gradient(135deg, #b45309, #92400e);
+            color: white;
+            padding: 15px 20px;
+            border-radius: 12px;
+            text-align: center;
+            flex: 1;
+            min-width: 120px;
+        }
+
+        .flow-step .number {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .flow-arrow {
+            font-size: 30px;
+            color: #b45309;
+            display: flex;
+            align-items: center;
+        }
+
+        /* WhatsApp message */
+        .whatsapp-message {
+            background: #dcf8c5;
+            border-radius: 20px;
+            padding: 20px;
+            max-width: 400px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .whatsapp-message::before {
+            content: "";
+            position: absolute;
+            left: -10px;
+            top: 10px;
+            border-width: 10px;
+            border-style: solid;
+            border-color: transparent #dcf8c5 transparent transparent;
+        }
+
+        /* Status */
+        .status-steps {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .status-step {
+            text-align: center;
+            flex: 1;
+            padding: 10px;
+        }
+
+        .status-step .circle {
+            width: 40px;
+            height: 40px;
+            background: #e5e7eb;
+            border-radius: 50%;
+            margin: 0 auto 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: #9ca3af;
+        }
+
+        .status-step.active .circle {
+            background: #b45309;
+            color: white;
+        }
+
+        .status-step.active {
+            color: #b45309;
+            font-weight: bold;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            background: #b45309;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            margin: 10px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-outline {
+            background: white;
+            color: #b45309;
+            border: 2px solid #b45309;
+        }
+
+        /* Footer */
+        .footer {
+            background: #1f2937;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            border-radius: 0 0 20px 20px;
+            margin-top: 30px;
+        }
+
+        hr {
+            margin: 20px 0;
+            border: none;
+            border-top: 2px dashed #fde68a;
+        }
+
+        @media (max-width: 768px) {
+            .flow-arrow {
+                display: none;
+            }
+            .flow-step {
+                min-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>☕ HEYCAT COFFEE SHOP</h1>
+            <p>SITE DE COMMANDE EN LIGNE - MAQUETTE</p>
+            <p style="margin-top: 10px; font-size: 14px;">Alger & Chéraga</p>
+        </div>
+
+        <!-- 1. PAGE D'ACCUEIL -->
+        <div class="card">
+            <div class="card-title">🏠 1. PAGE D'ACCUEIL</div>
+            <div class="card-content">
+                <div class="grid-4">
+                    <div class="feature-box">
+                        <h3>HERO</h3>
+                        <p>Bienvenue au Heycat Coffee Shop</p>
+                        <p style="font-size: 12px; color: #6b7280;">Découvrez l'art du café</p>
+                    </div>
+                    <div class="feature-box">
+                        <h3>SERVICES</h3>
+                        <p>5 types de services</p>
+                        <p style="font-size: 12px; color: #6b7280;">Livraison, Drive, Sur place...</p>
+                    </div>
+                    <div class="feature-box">
+                        <h3>MENU</h3>
+                        <p>4 catégories</p>
+                        <p style="font-size: 12px; color: #6b7280;">Chaud, Glacé, Desserts, Suppléments</p>
+                    </div>
+                    <div class="feature-box">
+                        <h3>CONTACT</h3>
+                        <p>Infos café</p>
+                        <p style="font-size: 12px; color: #6b7280;">Adresse, téléphone, horaires</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. NAVIGATION MENU -->
+        <div class="card">
+            <div class="card-title">📋 2. MENU COMPLET</div>
+            <div class="card-content">
+                <div class="grid-2">
+                    <div class="menu-category">
+                        <h3>🔥 BOISSONS CHAUDES</h3>
+                        <div class="menu-items">
+                            <div class="menu-item"><span class="menu-item-name">Espresso</span><span class="menu-item-price">300 DA</span></div>
+                            <div class="menu-item"><span class="menu-item-name">Filtre</span><span class="menu-item-price">350 DA</span></div>
+                            <div class="menu-item"><span class="menu-item-name">Américain</span><span class="menu-item-price">400 DA</span></div>
+                            <div class="menu-item"><span class="menu-item-name">Affogato</span><span class="menu-item-price">600 DA</span></div>
+                            <div class="menu-item"><span class="menu-item-name">Ménage</span><span class="menu-item-price">450 DA</span></div>
+                            <div class="menu-item"><span class="menu-item-name">Contrôleur</span><span class="menu-item-price">400 DA</span></div>
+                        </div>
+                    </div>
+                    <div class="menu-category">
+                        <h3>🧊 BOISSONS GLACÉES</h3>
+                        <div class="menu-items">
+                            <div class="menu-item"><span class="menu-item-name">Iced Latte</span><span class="menu-item-price">550 DA</span></div>
+                            <div class="menu-item"><span class="menu-item-name">Iced Mocha</span><span class="menu-item-price">600 DA</span></div>
+                            <div class="menu-item"><span class="menu-item-name">Iced Cappuccino</span><span class="menu-item-price">550 DA</span></div>
+                            <div class="menu-item"><span class="menu-item-name">Iced Frappuccino</span><span class="menu-item-price">600 DA</span></div>
+                            <div class="menu-item"><span class="menu-item-name">Iced Tea</span><span class="menu-item-price">400 DA</span></div>
+                        </div>
+                    </div>
+                    <div class="menu-category">
+                        <h3>🍰 DESSERTS</h3>
+                        <div class="menu-items">
+                            <div class="menu-item"><span class="menu-item-name">Tiramisu Classic</span><span class="menu-item-price">750 DA</span></div>
+                            <div class="menu-item"><span class="menu-item-name">Tiramisu Matcha</span><span class="menu-item-price">850 DA</span></div>
+                            <div class="menu-item"><span class="menu-item-name">Cheesecake</span><span class="menu-item-price">750 DA</span></div>
+                            <div class="menu-item"><span class="menu-item-name">Brownies Matcha</span><span class="menu-item-price">800 DA</span></div>
+                            <div class="menu-item"><span class="menu-item-name">Huffy Flan</span><span class="menu-item-price">750 DA</span></div>
+                        </div>
+                    </div>
+                    <div class="menu-category">
+                        <h3>➕ SUPPLÉMENTS</h3>
+                        <div class="menu-items">
+                            <div class="menu-item"><span class="menu-item-name">Lait végétal</span><span class="menu-item-price">400 DA</span></div>
+                            <div class="menu-item"><span class="menu-item-name">Sirop</span><span class="menu-item-price">200 DA</span></div>
+                            <div class="menu-item"><span class="menu-item-name">Glace</span><span class="menu-item-price">450 DA</span></div>
+                            <div class="menu-item"><span class="menu-item-name">Cream cheese</span><span class="menu-item-price">250 DA</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. PROCESSUS DE COMMANDE -->
+        <div class="card">
+            <div class="card-title">🛒 3. PROCESSUS DE COMMANDE</div>
+            <div class="card-content">
+                <div class="flow-container">
+                    <div class="flow-step"><div class="number">1</div> AJOUTER</div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-step"><div class="number">2</div> PANIER</div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-step"><div class="number">3</div> FORMULAIRE</div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-step"><div class="number">4</div> TYPE COMMANDE</div>
+                </div>
+                
+                <div class="grid-4" style="margin-top: 20px;">
+                    <div class="feature-box"><h3>📦 LIVRAISON</h3><p>À domicile</p></div>
+                    <div class="feature-box"><h3>🚗 DRIVE</h3><p>En voiture</p></div>
+                    <div class="feature-box"><h3>🏠 SUR PLACE</h3><p>Au café</p></div>
+                    <div class="feature-box"><h3>🥡 À EMPORTER</h3><p>À emporter</p></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. VÉRIFICATION -->
+        <div class="card">
+            <div class="card-title">🔐 4. VÉRIFICATION</div>
+            <div class="card-content" style="text-align: center;">
+                <div style="background: #fef3c7; padding: 30px; border-radius: 20px; max-width: 400px; margin: 0 auto;">
+                    <p style="font-size: 14px; color: #6b7280;">CODE GÉNÉRÉ</p>
+                    <p style="font-size: 48px; font-weight: bold; color: #b45309; letter-spacing: 10px;">123456</p>
+                    <div style="background: white; padding: 12px; border-radius: 10px; margin: 20px 0;">
+                        <input type="text" placeholder="ENTREZ LE CODE" style="width: 100%; border: none; outline: none; text-align: center; font-size: 18px;">
+                    </div>
+                    <button class="btn" style="width: 100%;">VÉRIFIER ET CONFIRMER</button>
+                    <p style="margin-top: 15px; font-size: 12px; color: #ef4444;">Code incorrect → Message d'erreur</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 5. ENVOI WHATSAPP -->
+        <div class="card">
+            <div class="card-title">📱 5. ENVOI AU PROPRIÉTAIRE</div>
+            <div class="card-content" style="display: flex; justify-content: center;">
+                <div class="whatsapp-message">
+                    <p style="font-weight: bold; color: #075e54;">📱 NOUVELLE COMMANDE</p>
+                    <hr style="margin: 10px 0;">
+                    <p><strong>Client:</strong> Ahmed</p>
+                    <p><strong>Tél:</strong> 0555 12 34 56</p>
+                    <p><strong>Type:</strong> Livraison</p>
+                    <hr style="margin: 10px 0;">
+                    <p><strong>Commandes:</strong></p>
+                    <p>• Espresso x2 ─── 600 DA</p>
+                    <p>• Tiramisu x1 ─── 750 DA</p>
+                    <hr style="margin: 10px 0;">
+                    <p><strong>Total:</strong> 1350 DA</p>
+                    <p><strong>Code:</strong> 123456</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 6. GESTION PROPRIÉTAIRE -->
+        <div class="card">
+            <div class="card-title">👨‍🍳 6. GESTION PAR LE PROPRIÉTAIRE</div>
+            <div class="card-content">
+                <div class="status-steps">
+                    <div class="status-step active"><div class="circle">1</div>Reçoit WhatsApp</div>
+                    <div class="status-step"><div class="circle">2</div>Vérifie code</div>
+                    <div class="status-step"><div class="circle">3</div>Prépare commande</div>
+                    <div class="status-step"><div class="circle">4</div>Contacte client</div>
+                    <div class="status-step"><div class="circle">5</div>Livraison</div>
+                    <div class="status-step"><div class="circle">6</div>Terminé</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- INFORMATIONS DU CAFÉ -->
+        <div class="card">
+            <div class="card-title">ℹ️ INFORMATIONS DU CAFÉ</div>
+            <div class="card-content">
+                <div class="grid-2">
+                    <div>
+                        <h3 style="color: #b45309; margin-bottom: 10px;">SERVICES</h3>
+                        <ul style="list-style: none;">
+                            <li>✓ Livraison</li><li>✓ Service de drive</li><li>✓ Services sur place</li>
+                            <li>✓ Vente à emporter</li><li>✓ Repas sur place</li>
+                        </ul>
+                        <h3 style="color: #b45309; margin: 15px 0 10px;">POINTS FORTS</h3>
+                        <ul style="list-style: none;">
+                            <li>✓ Concerts</li><li>✓ Excellent café</li><li>✓ Grand choix de thés</li><li>✓ Spectacles</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 style="color: #b45309; margin-bottom: 10px;">AMBIANCE</h3>
+                        <ul style="list-style: none;"><li>✓ Ambiance décontractée</li><li>✓ Cadre agréable</li></ul>
+                        <h3 style="color: #b45309; margin: 15px 0 10px;">PARKING</h3>
+                        <ul style="list-style: none;">
+                            <li>✓ Parking couvert gratuit</li><li>✓ Parking gratuit dans la rue</li>
+                            <li>⚠️ Stationnement plutôt difficile</li>
+                        </ul>
+                        <h3 style="color: #b45309; margin: 15px 0 10px;">PAIEMENT</h3>
+                        <ul style="list-style: none;"><li>💰 Argent liquide seulement</li></ul>
+                    </div>
+                </div>
+                <hr>
+                <div class="grid-2">
+                    <div><strong>👨‍👩‍👧‍👦 Clientèle:</strong> Adapté aux familles, Groupes</div>
+                    <div><strong>🧒 Enfants:</strong> Convient aux enfants, Menu enfant</div>
+                    <div><strong>📅 Planning:</strong> Réservations acceptées</div>
+                    <div><strong>🍽️ Services:</strong> Petit déjeuner, Traiteur, Desserts, Places assises</div>
+                    <div><strong>📶 Services:</strong> Toilettes, Wi-Fi gratuit</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p>📞 Contact: [À définir]</p>
+            <p>📍 Adresse: Alger & Chéraga</p>
+            <p style="margin-top: 10px; font-size: 12px;">Maquette du site de commande Heycat Coffee Shop</p>
+            <p style="font-size: 10px;">Une fois validé, je crée le site complet avec panier, code de vérification et envoi WhatsApp automatique</p>
+        </div>
+    </div>
+</body>
+</html>
